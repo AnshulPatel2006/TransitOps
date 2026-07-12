@@ -1,33 +1,36 @@
 # TransitOps
 
-TransitOps is a transport operations platform built for an Odoo hackathon. It manages vehicles, drivers, trips, maintenance, fuel, expenses, and analytics while automatically enforcing business rules.
+TransitOps is a transport operations platform built for an Odoo hackathon. It provides a centralized system to manage vehicles, drivers, trips, maintenance, fuel, expenses, and analytics while automatically enforcing transport business rules.
 
 ---
 
 ## Features
 
-- Authentication with Role-Based Access Control (RBAC)
+- Secure Authentication with Role-Based Access Control (RBAC)
+- Dashboard with real-time fleet KPIs
 - Vehicle Management
 - Driver Management
 - Trip Management
 - Maintenance Management
 - Fuel & Expense Tracking
-- Dashboard & Analytics
+- Reports & Analytics
 - CSV Export
 
 ---
 
 ## Business Rules
 
-The system automatically:
+TransitOps automatically enforces the following rules:
 
-- Prevents duplicate vehicle registrations
-- Blocks retired or maintenance vehicles from dispatch
-- Blocks drivers with expired licenses or suspended status
-- Prevents assigning a vehicle or driver already on a trip
-- Validates cargo weight against vehicle capacity
-- Updates vehicle and driver status during trip lifecycle
-- Calculates operational costs and fuel efficiency
+- Vehicle registration numbers must be unique.
+- Vehicles under maintenance or retired cannot be dispatched.
+- Drivers with expired licenses or suspended status cannot be assigned.
+- A vehicle or driver already on a trip cannot be assigned again.
+- Cargo weight cannot exceed vehicle capacity.
+- Dispatching a trip automatically marks both the vehicle and driver as **On Trip**.
+- Completing a trip automatically restores both to **Available**.
+- Creating a maintenance record automatically moves the vehicle to **In Shop**.
+- Reports and analytics update automatically after trips and expense entries.
 
 ---
 
@@ -36,86 +39,133 @@ The system automatically:
 1. Register a vehicle.
 2. Register a driver.
 3. Create a trip.
-4. Validate vehicle capacity and driver eligibility.
-5. Dispatch the trip.
-6. Vehicle and driver become **On Trip**.
+4. Validate driver and vehicle availability.
+5. Validate cargo capacity.
+6. Dispatch the trip.
 7. Complete the trip.
 8. Record fuel usage and expenses.
-9. Add maintenance records when required.
-10. Dashboard and reports update automatically.
+9. Schedule vehicle maintenance.
+10. View updated dashboard and analytics.
 
 ---
 
 ## Tech Stack
 
-- Odoo
+### Frontend
+
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+
+### Backend
+
 - Python
+- Odoo
 - PostgreSQL
-- XML
-- JavaScript
-- HTML/CSS
 
 ---
 
 ## Project Structure
 
-```
-addons/
-└── transit_ops/
-    ├── models/
-    ├── views/
-    ├── security/
-    ├── data/
-    ├── static/
-    └── __manifest__.py
+```text
+TransitOps/
+├── backend/          # Backend (Odoo modules and business logic)
+├── frontend/         # React frontend
+├── .claude/          # AI development configuration
+├── .gitignore
+├── README.md
+└── start.ps1         # Starts frontend and backend
 ```
 
 ---
 
-## Running the Project
+## Getting Started
 
-### Clone the repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/transitops.git
-cd transitops
+git clone https://github.com/<your-username>/TransitOps.git
+cd TransitOps
 ```
 
-### Start the application
+### Start the Project
 
-If using the provided startup script:
+Windows (PowerShell)
 
 ```powershell
 .\start.ps1
 ```
 
-Or start manually according to your Odoo setup:
+The startup script launches both the frontend and backend.
+
+---
+
+## Run Manually
+
+### Backend
 
 ```bash
-odoo-bin -c odoo.conf
+cd backend
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Start the backend
+python app.py
 ```
 
-Open:
+### Frontend
 
-```
-http://localhost:8069
+```bash
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
 ```
 
 ---
 
-## Demo Accounts
-
-Use the credentials configured in your local Odoo database.
-
-Available roles include:
+## User Roles
 
 - Fleet Manager
 - Dispatcher
 - Safety Officer
 - Financial Analyst
 
+Each role has its own permissions enforced through Role-Based Access Control (RBAC).
+
+---
+
+## Repository
+
+```bash
+backend/      -> Backend application
+frontend/     -> Frontend application
+start.ps1     -> Starts the complete project
+README.md     -> Project documentation
+```
+
+---
+
+## Demo
+
+The recommended demo flow is:
+
+1. Login
+2. Register a vehicle
+3. Register a driver
+4. Create and dispatch a trip
+5. Complete the trip
+6. Create a maintenance record
+7. Add fuel and expenses
+8. View updated analytics
+
 ---
 
 ## Built For
 
-TransitOps Smart Transport Operations Platform Hackathon
+**TransitOps Smart Transport Operations Platform Hackathon**
