@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TransitOps — VendorSync base + retro accent layer.
+   Base palette/utilities carried over from VendorSync verbatim;
+   retro additions (btn-retro, badge-retro, seg-retro) layered on.
+   ============================================================ */
+
+@theme {
+  --color-background: #FFFFFF;
+  --color-foreground: #0F172A;
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #64748B;
+  --color-border: #E2E8F0;
+  --color-primary: #000000;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #F8FAFC;
+  --color-accent-foreground: #0F172A;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-gold: #FFC857;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", monospace;
+}
+
+@layer base {
+  :root {
+    --bg-white: #FFFFFF;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+/* ---------- VendorSync utilities (as-is) ---------- */
+
+@utility btn-apple {
+  @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:opacity-50 active:scale-95;
+}
+
+@utility btn-apple-primary {
+  @apply btn-apple bg-black text-white hover:bg-slate-800 shadow-sm;
+}
+
+@utility btn-apple-secondary {
+  @apply btn-apple border border-border bg-white text-foreground hover:bg-slate-50;
+}
+
+@utility card-apple {
+  @apply rounded-xl border border-border bg-white p-6 transition-shadow
+         shadow-2xl shadow-slate-100 hover:shadow-2xl hover:shadow-slate-200;
+}
+
+@utility input-apple {
+  @apply flex h-10 w-full rounded-lg border border-border bg-white px-3 py-2 text-sm transition-all focus:border-black focus:outline-none focus:ring-1 focus:ring-black placeholder:text-muted-foreground;
+}
+
+@utility sidebar-link {
+  @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900;
+}
+
+@utility sidebar-link-active {
+  @apply bg-slate-100 text-slate-900 shadow-sm;
+}
+
+@utility fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Retro accent layer (new) ---------- */
+
+/* Chunky offset-shadow button for high-stakes actions only
+   (Dispatch / Complete / Cancel / Register). Press = shadow collapses. */
+@utility btn-retro {
+  @apply inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-black uppercase tracking-widest font-mono
+         bg-black text-white border-2 border-black rounded-md cursor-pointer
+         transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2
+         disabled:opacity-50 disabled:pointer-events-none;
+  box-shadow: 4px 4px 0px #000;
+}
+.btn-retro:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #000;
+}
+
+/* Inverse (white) retro button */
+@utility btn-retro-ghost {
+  @apply btn-retro bg-white text-black;
+}
+
+/* Coin-Gold fill — reserved for Dispatch, the single most important action */
+@utility btn-retro-gold {
+  @apply btn-retro bg-gold text-black;
+}
+
+/* LED nameplate badge frame — color comes from inline classes */
+@utility badge-retro {
+  @apply inline-flex items-center gap-1.5 rounded border-2 border-black bg-white px-1.5 py-px
+         font-mono text-[10px] font-bold uppercase tracking-widest text-foreground whitespace-nowrap;
+}
+
+/* Retro segmented toggle: hard-bordered group, active tab pressed in */
+@utility seg-retro {
+  @apply inline-flex overflow-hidden rounded-md border-2 border-black bg-white;
+}
+@utility seg-retro-item {
+  @apply px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500
+         border-r-2 border-black last:border-r-0 transition-colors hover:bg-slate-50 cursor-pointer
+         focus:outline-none focus-visible:bg-slate-100;
+}
+@utility seg-retro-active {
+  @apply bg-black text-white hover:bg-black;
+  /* pressed-in: inner highlight offset like a depressed key */
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+  .animate-pulse { animation: none; }
+  .btn-retro:active { transform: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .printable {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

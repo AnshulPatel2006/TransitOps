@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm *)",
+      "PowerShell(python -m venv backend\\\\venv)",
+      "PowerShell(backend\\\\venv\\\\Scripts\\\\python.exe -m pip install -r backend\\\\requirements.txt --quiet)",
+      "Skill(dataviz)",
+      "PowerShell(Start-Sleep -Seconds 3; $r = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:5173/api/health; $r.StatusCode; $r.Content; $h = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:5173/; $h.StatusCode)",
+      "PowerShell($r = Invoke-WebRequest -UseBasicParsing http://localhost:5173/api/health; \"proxy: $\\($r.StatusCode\\) $\\($r.Content\\)\"; $h = Invoke-WebRequest -UseBasicParsing http://localhost:5173/; \"app: $\\($h.StatusCode\\)\")",
+      "PowerShell($conn = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1; if \\($conn\\) { Stop-Process -Id $conn.OwningProcess -Force -Confirm:$false; \"killed PID $\\($conn.OwningProcess\\)\" } else { \"no listener on 8000\" })",
+      "PowerShell($conn = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1; if \\($conn\\) { Stop-Process -Id $conn.OwningProcess -Force -Confirm:$false }; cd C:\\\\Users\\\\harshil\\\\TransitOps\\\\backend; Start-Process -WindowStyle Hidden venv\\\\Scripts\\\\python.exe -ArgumentList '-m','uvicorn','app.main:app','--port','8000'; Start-Sleep -Seconds 4; venv\\\\Scripts\\\\python.exe seed.py; venv\\\\Scripts\\\\python.exe test_rules.py)",
+      "PowerShell(foreach \\($port in 8000, 5173\\) { $conns = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue; foreach \\($c in $conns\\) { try { Stop-Process -Id $c.OwningProcess -Force -Confirm:$false; \"port ${port}: killed PID $\\($c.OwningProcess\\)\" } catch { \"port ${port}: PID $\\($c.OwningProcess\\) already gone\" } } if \\(-not $conns\\) { \"port ${port}: nothing listening\" } })",
+      "PowerShell(Start-Sleep -Seconds 4; $api = Invoke-WebRequest -UseBasicParsing http://localhost:5173/api/health; \"API via proxy: $\\($api.StatusCode\\) $\\($api.Content\\)\"; $app = Invoke-WebRequest -UseBasicParsing http://localhost:5173/; \"App: $\\($app.StatusCode\\)\")",
+      "PowerShell(foreach \\($port in 8000, 5173\\) { $conns = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue; foreach \\($c in $conns\\) { try { Stop-Process -Id $c.OwningProcess -Force -Confirm:$false; \"port ${port}: killed PID $\\($c.OwningProcess\\)\" } catch { \"port ${port}: PID $\\($c.OwningProcess\\) already gone\" } } if \\(-not $conns\\) { \"port ${port}: nothing listening\" } }; Start-Sleep -Seconds 1; if \\(Get-NetTCPConnection -LocalPort 8000,5173 -State Listen -ErrorAction SilentlyContinue\\) { \"WARNING: something still listening\" } else { \"both ports free\" })"
+    ]
+  }
+}
